@@ -1,0 +1,40 @@
+:root { --nuit: #1B0B30; --violet: #7A35D6; --or: #FFB224; --craie: #FFF3DF; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; }
+body { font-family: Bahnschrift, "Arial Narrow", sans-serif; font-stretch: 75%; color: var(--craie); }
+
+.carte {
+  position: absolute; width: var(--l); padding: calc(var(--l) * .05); background: var(--craie); border-radius: calc(var(--l) * .08);
+  box-shadow: 0 0 0 calc(var(--l) * .025) var(--nuit); text-align: center;
+}
+.carte svg { display: block; width: 100%; height: calc(var(--l) * 1.08); border-radius: calc(var(--l) * .05); }
+.carte b { display: block; padding: calc(var(--l) * .05) 0 calc(var(--l) * .02); font-size: calc(var(--l) * .155); line-height: 1; color: var(--nuit); }
+
+/* Animation du stream, prévue pour 900 x 480 */
+body { container-type: size; }
+#cadre { height: 100%; container-type: size; }
+#annonce { position: relative; height: 100%; --l: 18.5cqw; visibility: hidden; }
+#annonce.joue, #annonce.sort { visibility: visible; }
+#eventail .carte {
+  left: calc(50% - var(--l) / 2); top: 9cqh;
+  transform: translateY(110cqh); transition: transform .4s ease-in;
+}
+#annonce.joue #eventail .carte {
+  transform: translate(calc(var(--n) * 96%), calc(var(--n) * var(--n) * 2.6%)) rotate(calc(var(--n) * 5deg));
+  transition: transform .7s cubic-bezier(.2, 1.4, .4, 1) calc((var(--n) + 2) * 110ms);
+}
+#texte {
+  position: absolute; left: 2cqw; right: 2cqw; bottom: 3cqh; padding: 2.6cqh 2cqw 3cqh; text-align: center; line-height: 1.15;
+  background: var(--nuit); border: .5cqw solid var(--or); border-radius: 1.4cqw;
+  transform: translateY(60cqh); transition: transform .4s ease-in;
+}
+#annonce.joue #texte { transform: none; transition: transform .5s cubic-bezier(.2, 1.2, .4, 1) .75s; }
+#texte strong { display: block; font-size: 5.3cqw; }
+#texte span { display: block; margin-top: 1cqh; font-size: 3.7cqw; }
+kbd { font: inherit; font-weight: 700; color: var(--or); }
+@media (prefers-reduced-motion: reduce) { #annonce * { transition: none !important; } }
+
+.essai { background: linear-gradient(#3f78b8 0 30%, #e9b98a 52%, #b5522a 53%, #6e2a17); }
+.essai #cadre { position: absolute; left: 40px; bottom: 40px; width: 900px; height: 480px; }
+#revoir { position: fixed; right: 24px; bottom: 24px; padding: 14px 20px; border: 0; border-radius: 8px; background: var(--or); color: var(--nuit); font: 700 18px Bahnschrift, sans-serif; cursor: pointer; }
